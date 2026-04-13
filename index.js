@@ -1,2 +1,4 @@
 const {ReflectData} = require('./reflect.data.js');
-module.exports = {ReflectData};
+const {NodeControllerClient} = require('./network/node.controller.client.js');
+
+module.exports = {ReflectData, NodeControllerClient};

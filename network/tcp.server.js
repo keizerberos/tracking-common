@@ -24,7 +24,7 @@ class TcpServer {
                 });
             });
             socket.on('end', () => {
-                console.info('TcpServer.createServer.end: socket client disconnected');
+                console.info('TcpServer.createServer.end: socket client ected');
             });
             socket.on('error', (err) => {
                 console.info('socket client error', err);

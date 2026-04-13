@@ -5,9 +5,13 @@ class WSClientManager{
 	constructor({port,host,instanceName}){
 		this.port = port;
 		this.host = host;
+		this.socket;
 		this.uuid = process.env.UUID;
 		this.instanceName = instanceName;
 		this.events = {'data':[],'connect':[],'error':[],'close':[]};
+	}
+	emit(ev,...args){
+		this.socket.emit(ev,...args);
 	}
 	on(ev,fn){
 		if (this.events[ev]==null)
@@ -18,6 +22,7 @@ class WSClientManager{
 		const self = this;
 		let latency = 0;
 		const socket = io(`ws://${this.host}:${this.port}`);
+		this.socket = socket;
 		console.info(`WSClientManager[${this.className}] start connected on ws://${this.host}:${this.port}`);
 				
 		socket.on('connect',()=>{
@@ -33,7 +38,7 @@ class WSClientManager{
 		socket.onAny((ev, ...args)=>{
 				if (self.events[ev]==undefined) return;
 				self.events[ev].forEach((fn)=>{
-					fn(socket, this.uuid,...args);
+					fn(socket, self.uuid,...args);
 				});
 		});
 	}

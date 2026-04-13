@@ -45,7 +45,7 @@ class TcpClientManager {
 				});
 
 				client.on('close', function() {
-						console.log(`TCPClient on ${self.host}:${self.port} closed`);
+						//console.log(`TCPClient on ${self.host}:${self.port} closed`);
 						self.events['close'].forEach(event => event(client));                        
 						self.client = null;
 				});
